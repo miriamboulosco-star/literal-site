@@ -1,52 +1,148 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="LITERAL — medio editorial independiente dedicado al talento femenino en la industria musical."><title>LITERAL — Medio editorial independiente</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>:root{--ink:#f7f7f5;--paper:#111111;--line:#494949}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}a{color:inherit;text-decoration:none}header{display:flex;justify-content:space-between;align-items:center;padding:22px 5%;border-bottom:1px solid var(--line)}.logo{display:inline-flex;align-items:center;min-height:44px;overflow:visible}.logo-wordmark{display:inline-block;font-family:Impact,"Arial Black",sans-serif;font-size:clamp(30px,3.5vw,45px);font-weight:900;letter-spacing:-.055em;line-height:1;transform:skewY(-8deg) scaleX(.92);transform-origin:center;text-shadow:2px 3px 0 #333}.nav{display:flex;gap:26px;text-transform:uppercase;font-size:11px;letter-spacing:1.4px}.hero{padding:90px 5% 70px;min-height:530px;display:flex;flex-direction:column;justify-content:space-between}.eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase}.hero h1{font-family:'DM Sans',Arial,sans-serif;font-size:clamp(60px,11vw,170px);line-height:.95;font-weight:800;letter-spacing:-.075em;margin:40px 0 25px}.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:25px}.hero-bottom p{max-width:400px;font-size:18px;line-height:1.5}.round{border:1px solid var(--ink);border-radius:50%;width:70px;height:70px;display:grid;place-items:center;font-size:30px}.stripe{background:#f7f7f5;color:#111111;padding:12px 5%;font-size:11px;letter-spacing:2px;text-transform:uppercase;display:flex;justify-content:space-between}.section{padding:70px 5%}.section-heading{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:15px;margin-bottom:35px}.section-heading h2{font-size:clamp(30px,5vw,55px);font-weight:500;letter-spacing:-2px;margin:0}.section-heading span{font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.story .visual{aspect-ratio:4/5;overflow:hidden;background:#292929;position:relative}.story .visual img{width:100%;height:100%;object-fit:cover;filter:grayscale(75%);transition:transform .5s,filter .5s}.story:hover img{transform:scale(1.04);filter:grayscale(0)}.tag{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;margin-top:18px}.story h3{font-family:'DM Sans',Arial,sans-serif;font-size:clamp(22px,2.5vw,34px);font-weight:500;line-height:1.2;margin:12px 0}.story p{font-size:13px;line-height:1.6;color:#b8b8b8}.about{background:#252525;padding:90px 5%;display:grid;grid-template-columns:1fr 2fr;gap:45px}.about h2{font-family:'DM Sans',Arial,sans-serif;font-size:clamp(36px,5vw,70px);font-weight:800;line-height:1.12;margin:0}.about p{max-width:680px;font-size:17px;line-height:1.8}.contact{padding:100px 5%}.contact h2{font-size:clamp(55px,10vw,130px);letter-spacing:-.08em;font-weight:500;line-height:1;margin:25px 0}.contact a.mail{font-size:clamp(19px,3vw,36px);border-bottom:1px solid}footer{border-top:1px solid var(--line);padding:25px 5%;display:flex;justify-content:space-between;font-size:11px;text-transform:uppercase;letter-spacing:1px}.note{font-size:12px;color:#aaaaaa;margin-top:22px}.menu-toggle{display:none;background:none;border:0;font-size:25px}@media(max-width:700px){header{padding:18px 5%}.menu-toggle{display:block}.nav{display:none;position:absolute;top:73px;left:0;right:0;background:var(--paper);padding:24px 5%;flex-direction:column;z-index:2;border-bottom:1px solid var(--line)}.nav.open{display:flex}.hero{padding-top:65px;min-height:460px}.hero-bottom p{font-size:15px}.round{width:54px;height:54px;flex-shrink:0}.grid{grid-template-columns:1fr}.story .visual{aspect-ratio:5/4}.about{grid-template-columns:1fr;padding:65px 5%}.stripe span:last-child{display:none}footer{gap:20px;flex-wrap:wrap}}</style>
 <style>
-header > .logo .logo-wordmark {
-  font-size: clamp(45px, 5.25vw, 67.5px);
+.site-header {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
 }
-header > .logo {
-  flex-shrink: 0;
+.site-header > .logo {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  perspective: 700px;
+}
+@media (min-width: 701px) {
+  .site-header .nav {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    gap: clamp(10px, 1.8vw, 26px);
+  }
+}
+.logo-rotor {
+  display: inline-flex;
+  align-items: center;
+}
+.site-header .logo-wordmark {
+  font-size: clamp(65.25px, 7.61vw, 97.875px);
+}
+.logo-rotor img {
+  display: block;
+  max-width: min(304.5px, calc(90vw - 56px));
+  max-height: 101.5px;
+  object-fit: contain;
+}
+@media (max-width: 700px) {
+  .site-header .nav {
+    top: 100%;
+  }
+  .site-header .menu-toggle {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    color: var(--ink);
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+.hero h1 {
+  font-size: clamp(32px, 12.4vw, 190px);
+  line-height: .96;
+  letter-spacing: -.085em;
+}
+.hero-title-line {
+  display: block;
+  overflow: clip;
+  padding: .13em .07em;
+  margin: -.13em -.07em;
+}
+.hero-title-line span {
+  display: block;
+  overflow-wrap: anywhere;
 }
 .contact-links {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 14px 32px;
+  gap: 12px 24px;
 }
-.contact-links .mail {
-  display: inline-flex;
-  align-items: baseline;
-  gap: .35em;
+.contact .contact-links .mail {
+  font-size: clamp(16px, 2vw, 22px);
+  line-height: 1.4;
+  padding: 3px 0;
+  border-bottom-color: var(--line);
+}
+.contact .contact-links .mail:hover,
+.contact .contact-links .mail:focus-visible {
+  border-bottom-color: currentColor;
 }
 @media (prefers-reduced-motion: no-preference) {
-  header > .logo {
-    animation: logo-enter 560ms cubic-bezier(.22, 1, .36, 1) both;
+  .site-header > .logo {
+    animation: logo-enter 560ms cubic-bezier(.22, 1, .36, 1);
   }
-  header > .logo .logo-wordmark,
-  header > .logo img,
-  .contact-links .external-arrow {
-    transition: transform 220ms cubic-bezier(.22, 1, .36, 1);
+  .hero-title-line span {
+    animation: headline-reveal 1150ms cubic-bezier(.22, 1, .36, 1) 100ms both;
   }
-  @keyframes logo-enter {
-    from { opacity: 0; transform: translateY(6px) rotate(-2deg) scale(.97); }
+  .hero-title-line:nth-child(2) span {
+    animation-delay: 350ms;
+  }
+  .hero-title-line:nth-child(n + 3) span {
+    animation-delay: 600ms;
+  }
+  @keyframes headline-reveal {
+    from { opacity: 0; transform: translateY(.85em); }
     to { opacity: 1; transform: none; }
   }
-  @media (hover: hover) {
-    header > .logo:hover .logo-wordmark {
-      transform: rotate(-3deg) scale(1.05) skewY(-8deg) scaleX(.92);
-    }
-    header > .logo:hover img {
-      transform: rotate(-3deg) scale(1.05);
-    }
-    .contact-links a:hover .external-arrow {
-      transform: translate(.14em, -.14em);
-    }
-  }
-  .contact-links a:focus-visible .external-arrow {
-    transform: translate(.14em, -.14em);
+  @keyframes logo-enter {
+    from { opacity: 0; transform: translateY(6px) scale(.98); }
+    to { opacity: 1; transform: none; }
   }
 }
-</style></head><body><header><a href="#home" class="logo" aria-label="Inicio de LITERAL"><span class="logo-wordmark">LITERAL</span></a><button class="menu-toggle" aria-label="Abrir o cerrar menú" aria-expanded="false">☰</button><nav class="nav" id="nav"><a href="#editorial">Editorial</a><a href="#about">Nosotras</a><a href="#contact">Contacto</a><a href="https://www.tiktok.com/@literalesp" target="_blank" rel="noopener noreferrer">TikTok ↗</a></nav></header><main><section class="hero" id="home"><div class="eyebrow">Plataforma editorial independiente </div><h1>MÁS ALLÁ<br>DE LO LITERAL.</h1><div class="hero-bottom"><p>El medio más literal de España. Una mirada independiente al talento femenino que transforma la industria musical, la cultura y la escena creativa.</p><a href="#editorial" class="round" aria-label="Explorar editoriales">↘</a></div></section><div class="stripe"><span>Música / Artistas / Conversaciones</span><span>El talento femenino en primer plano</span></div><section class="section" id="editorial"><div class="section-heading"><h2>Historias destacadas</h2><span></span></div><div class="grid"><a class="story" href="/articulos/2026-11-19-chiara-oliver/"><div class="visual"><img src="/images/VANIDAD_CHIARA_6.jpg.webp" alt="Chiara Oliver - No Fue Real" loading="lazy"></div><div class="tag">Album Review</div><h3>Chiara Oliver - No Fue Real</h3><p></p></a></div></section><section class="about" id="about"><div class="eyebrow">01 / Sobre nosotros</div><div><h2>No solo lo que pasa.<br>También lo que significa.</h2><p>LITERAL es un medio editorial independiente dedicado a visibilizar el talento femenino dentro de la industria musical. Contamos las historias de artistas, creadoras y profesionales que están transformando la música y su cultura.</p><p>Entrevistas, descubrimientos y conversaciones con una perspectiva propia. Nuestra misión es escuchar, amplificar y conectar voces.</p></div></section><section class="contact" id="contact"><div class="eyebrow">02 / Contacto</div><h2></h2><p>Historias, propuestas editoriales, colaboraciones y nuevas conversaciones empiezan aquí.</p><div class="contact-links">
-<a class="mail" href="https://www.instagram.com/literalesp/" target="_blank" rel="noopener noreferrer">@Literalesp en Instagram <span class="external-arrow" aria-hidden="true">↗</span></a>
-<a class="mail" href="https://www.tiktok.com/@literalesp" target="_blank" rel="noopener noreferrer">@literalesp en TikTok <span class="external-arrow" aria-hidden="true">↗</span></a>
-</div><p class="note">Para propuestas editoriales y colaboraciones, escríbenos por Instagram.</p></section></main><footer><span>© <span id="year"></span> LITERAL · <a href="https://www.tiktok.com/@literalesp" target="_blank" rel="noopener noreferrer">TikTok</a></span><span>Una mirada independiente</span><a href="#home">Volver arriba ↑</a></footer><script>document.getElementById('year').textContent=new Date().getFullYear();const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));</script></body></html>
+</style></head><body><header class="site-header"><a href="#home" class="logo" aria-label="Inicio de LITERAL"><span class="logo-rotor"><span class="logo-wordmark">LITERAL</span></span></a><button class="menu-toggle" aria-label="Abrir o cerrar menú" aria-expanded="false">☰</button><nav class="nav" id="nav"><a href="#editorial">Editorial</a><a href="#about">Nosotras</a><a href="#contact">Contacto</a></nav></header><main><section class="hero" id="home"><div class="eyebrow">Plataforma editorial independiente </div><h1><span class="hero-title-line"><span>MÁS ALLÁ</span></span>
+<span class="hero-title-line"><span>DE LO LITERAL.</span></span></h1><div class="hero-bottom"><p>El medio más literal de España. Una mirada independiente al talento femenino que transforma la industria musical, la cultura y la escena creativa.</p><a href="#editorial" class="round" aria-label="Explorar editoriales">↘</a></div></section><div class="stripe"><span>Música / Artistas / Conversaciones</span><span>El talento femenino en primer plano</span></div><section class="section" id="editorial"><div class="section-heading"><h2>Historias destacadas</h2><span></span></div><div class="grid"><a class="story" href="/articulos/2026-11-19-chiara-oliver/"><div class="visual"><img src="/images/VANIDAD_CHIARA_6.jpg.webp" alt="Chiara Oliver - No Fue Real" loading="lazy"></div><div class="tag">Album Review</div><h3>Chiara Oliver - No Fue Real</h3><p></p></a></div></section><section class="about" id="about"><div class="eyebrow">01 / Sobre nosotros</div><div><h2>No solo lo que pasa.<br>También lo que significa.</h2><p>LITERAL es un medio editorial independiente dedicado a visibilizar el talento femenino dentro de la industria musical. Contamos las historias de artistas, creadoras y profesionales que están transformando la música y su cultura.</p><p>Entrevistas, descubrimientos y conversaciones con una perspectiva propia. Nuestra misión es escuchar, amplificar y conectar voces.</p></div></section><section class="contact" id="contact"><div class="eyebrow">02 / Contacto</div><h2></h2><p>Historias, propuestas editoriales, colaboraciones y nuevas conversaciones empiezan aquí.</p><div class="contact-links">
+<a class="mail" href="https://www.instagram.com/literalesp/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="mail" href="https://www.tiktok.com/@literalesp" target="_blank" rel="noopener noreferrer">TikTok</a>
+</div><p class="note">Para propuestas editoriales y colaboraciones, escríbenos por Instagram.</p></section></main><footer><span>© <span id="year"></span> LITERAL</span><span>Una mirada independiente</span><a href="#home">Volver arriba ↑</a></footer><script>document.getElementById('year').textContent=new Date().getFullYear();const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));</script>
+<script>
+  const headerLogo = document.querySelector('.site-header > .logo');
+  const logoRotor = headerLogo.querySelector('.logo-rotor');
+  const reduceLogoMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let logoTurn;
+  let hoveringLogo = false;
+
+  function turnLogo() {
+    if (reduceLogoMotion.matches || logoTurn?.playState === 'running') return;
+    logoTurn = logoRotor.animate(
+      [
+        { transform: 'translateY(0) rotateY(0deg)' },
+        { transform: 'translateY(-3px) rotateY(180deg)' },
+        { transform: 'translateY(0) rotateY(360deg)' },
+      ],
+      { duration: 920, easing: 'cubic-bezier(.42, 0, .24, 1)' },
+    );
+    logoTurn.onfinish = () => {
+      if (hoveringLogo) turnLogo();
+    };
+  }
+
+  headerLogo.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    hoveringLogo = true;
+    turnLogo();
+  });
+  headerLogo.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') hoveringLogo = false;
+  });
+  headerLogo.addEventListener('pointerdown', (event) => {
+    if (event.isPrimary && event.pointerType !== 'mouse') turnLogo();
+  });
+  headerLogo.addEventListener('click', (event) => {
+    if (event.detail === 0) turnLogo();
+  });
+  reduceLogoMotion.addEventListener('change', () => {
+    if (reduceLogoMotion.matches) logoTurn?.cancel();
+  });
+</script>
+</body></html>
